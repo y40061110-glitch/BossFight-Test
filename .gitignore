@@ -1,0 +1,49 @@
+# Unity 会自己重新生成这些文件夹，不用上传
+# Unity regenerates these folders by itself, so don't upload them
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Mm]emoryCaptures/
+/[Rr]ecordings/
+
+# 编辑器自动生成的 VS / Rider 文件 / IDE files the editor generates
+.vs/
+.idea/
+.vscode/
+*.csproj
+*.unityproj
+*.sln
+*.slnx
+*.suo
+*.tmp
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+*.pidb.meta
+*.pdb.meta
+*.mdb.meta
+
+# 崩溃报告 / Crash reports
+sysinfo.txt
+crashlytics-buildid.txt
+
+# 打包文件 / Builds
+*.apk
+*.aab
+*.unitypackage
+*.app
+
+# 系统垃圾文件 / OS junk
+.DS_Store
+Thumbs.db
+desktop.ini
