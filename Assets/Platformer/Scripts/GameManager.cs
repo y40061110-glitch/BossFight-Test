@@ -1,48 +1,99 @@
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
 {
     //I can use a static variable to make this available
       //from anywhere in my code
     public static GameManager Me;
-    
-    //The prefab for the monster that spawns
-    public EnemyScript EnemyPrefab;
-    //How long until the next monster spawns?
-    public float SpawnTimer=0;
-    //Once a monster spawns, how long until the next?
-    public float SpawnMaxTimer=3;
-    //Where do the monsters spawn?
-    public Vector3 EnemySpawnPos;
 
-    //A link to the player
+    //Links to the player and the boss
     public PlayerScript Player;
-    //Keep a list of all the monsters
+    public BossScript Boss;
+    //Kept so EnemyScript still works
     public List<EnemyScript> AllEnemies;
-    
+
+    //What's happening: "Intro", "Fighting", "Win" or "Lose"
+    public string State = "Intro";
+    public float Timer = 2;
+    //How long before the fight starts
+    public float IntroTime = 2;
+
+    //My music, one song per boss phase
+    public AudioSource AS;
+    public AudioClip Phase1Music;
+    public AudioClip Phase2Music;
+    public AudioClip Phase3Music;
+
+    void Awake()
+    {
+        //Register myself first, before anyone else needs me
+        GameManager.Me = this;
+    }
+
     void Start()
     {
-        //Register myself to the static variable
-        GameManager.Me = this;
+        State = "Intro";
+        Timer = IntroTime;
+        SetPhaseMusic(1);
     }
 
     void Update()
     {
-        //The spawn timer always counts down in real time
-        SpawnTimer -= Time.deltaTime;
-        //When it hits 0. . .
-        if (SpawnTimer <= 0)
+        Timer -= Time.deltaTime;
+
+        //When the intro is over, start the fight
+        if (State == "Intro" && Timer <= 0)
         {
-            //Reset it
-            SpawnTimer = SpawnMaxTimer;
-            //Spawn an enemy at the EnemySpawnPos position
-            EnemyScript e = Instantiate(EnemyPrefab,
-                EnemySpawnPos, Quaternion.identity);
-            //50/50 chance you turn the enemy around
-            if(Random.Range(0,1f) < 0.5f)
-                e.TurnAround();
+            State = "Fighting";
         }
+        //A short wait after winning or losing, then change scene
+        else if (State == "Win" && Timer <= 0)
+        {
+            SceneManager.LoadScene("You Win");
+        }
+        else if (State == "Lose" && Timer <= 0)
+        {
+            SceneManager.LoadScene("You Lose");
+        }
+
+        //Press R any time to restart the fight
+        if (Keyboard.current.rKey.wasPressedThisFrame)
+        {
+            SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+        }
+    }
+
+    //The boss calls this when it dies
+    public void Win()
+    {
+        if (State != "Fighting") return;
+        State = "Win";
+        //Wait 2 seconds so the player can see the explosion
+        Timer = 2;
+    }
+
+    //The player calls this when they die
+    public void Lose()
+    {
+        if (State == "Win" || State == "Lose") return;
+        State = "Lose";
+        Timer = 1;
+    }
+
+    //Play the song for this boss phase
+    public void SetPhaseMusic(int phase)
+    {
+        AudioClip clip = Phase1Music;
+        if (phase == 2) clip = Phase2Music;
+        else if (phase == 3) clip = Phase3Music;
+
+        //If I don't have that song, keep the old one playing
+        if (clip == null) return;
+        AS.clip = clip;
+        AS.loop = true;
+        AS.Play();
     }
 }
