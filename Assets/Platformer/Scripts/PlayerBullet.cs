@@ -4,8 +4,6 @@ public class PlayerBullet : MonoBehaviour
 {
   
     public Rigidbody2D RB;
-   
-    public PlayerShooter Shooter;
 
     public float Speed = 15;
 
@@ -38,10 +36,6 @@ public class PlayerBullet : MonoBehaviour
         if (other.gameObject.CompareTag("Boss"))
         {
             GameManager.Me.Boss.TakeDamage(Damage);
-            if (Shooter != null)
-            {
-                Shooter.Energy += 1;
-            }
             Destroy(gameObject);
             return;
         }

@@ -5193,13 +5193,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerShooter
   Player: {fileID: 3026459801360665255}
   BulletPrefab: {fileID: 1724791528356925800, guid: 226c3d9d16f77f446933cb86e3e71cea, type: 3}
-  SpecialPrefab: {fileID: 6393223411453619153, guid: 4e192374bdba178458d416ceee978c62, type: 3}
   FireRate: 0.15
   GunDistance: 0.6
   GunHeight: 0.85
   shootTimer: 0
-  Energy: 0
-  MaxEnergy: 20
-  EnergyBar: {fileID: 0}
   AS: {fileID: 3668917092155774409}
   ShootSFX: {fileID: 0}
