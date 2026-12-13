@@ -11,6 +11,7 @@ public class PlayerScript : MonoBehaviour
     public Collider2D Coll;
     public ParticleSystem PS;
     public AudioSource AS;
+    public Animator Anim;
 
     //My personal stats
     public float Speed = 5;
@@ -56,6 +57,11 @@ public class PlayerScript : MonoBehaviour
 
     void Update()
     {
+        //Tell my Animator what I'm doing
+        Anim.SetFloat("Speed", Mathf.Abs(RB.linearVelocity.x));
+        Anim.SetBool("OnGround", OnGround);
+        Anim.SetBool("Shooting", Keyboard.current.jKey.isPressed);
+
         //If I was just hit, I'm see-through until I can be hurt again
         if (InvincibleTimer > 0)
         {

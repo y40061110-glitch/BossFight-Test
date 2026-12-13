@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3023009692179277012}
   - component: {fileID: 8442877286614160191}
+  - component: {fileID: 618482210253228009}
   m_Layer: 0
   m_Name: Body
   m_TagString: Untagged
@@ -81,7 +82,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -2110685698, guid: 3acda7034b1279a43baf87ee125860bf, type: 3}
+  m_Sprite: {fileID: 21300000, guid: d6a64fa88b331f602d865649a88dfe3f, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -91,6 +92,28 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!95 &618482210253228009
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3159012327375549622}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 4089f211e61e46e4f83887fe1382a7b9, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &5478980547910109633
 GameObject:
   m_ObjectHideFlags: 0
@@ -147,6 +170,7 @@ MonoBehaviour:
   Coll: {fileID: 8547013609539143637}
   PS: {fileID: 4826017894241210494}
   AS: {fileID: 3668917092155774409}
+  Anim: {fileID: 618482210253228009}
   Speed: 5
   JumpPower: 13
   Gravity: 3
@@ -5172,6 +5196,7 @@ MonoBehaviour:
   SpecialPrefab: {fileID: 6393223411453619153, guid: 4e192374bdba178458d416ceee978c62, type: 3}
   FireRate: 0.15
   GunDistance: 0.6
+  GunHeight: 0.85
   shootTimer: 0
   Energy: 0
   MaxEnergy: 20

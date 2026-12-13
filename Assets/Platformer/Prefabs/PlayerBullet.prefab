@@ -181,5 +181,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerBullet
   RB: {fileID: 4409370489767835049}
   Speed: 15
-  Damage: 1
+  Damage: 1.5
   LifeTime: 2

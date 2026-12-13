@@ -10,6 +10,7 @@ TagManager:
   - Hazard
   - Exit
   - Ground
+  - Boss
   layers:
   - Default
   - TransparentFX

@@ -8,7 +8,7 @@ public class EnemyBullet : MonoBehaviour
 
     void Start()
     {
-        //Fly the way the boss pointed me, and disappear after 3 seconds
+
         RB.linearVelocity = transform.right * Speed;
         Destroy(gameObject, LifeTime);
     }
@@ -18,7 +18,7 @@ public class EnemyBullet : MonoBehaviour
         if (other.gameObject.CompareTag("Player"))
         {
             PlayerScript player = other.gameObject.GetComponent<PlayerScript>();
-            //If they're dashing, I fly right through them
+      
             if (player.IsDashing)
             {
                 return;
@@ -26,7 +26,7 @@ public class EnemyBullet : MonoBehaviour
             player.TakeDamage(1);
             Destroy(gameObject);
         }
-        //Walls and floors destroy me too
+     
         else if (other.gameObject.CompareTag("Ground"))
         {
             Destroy(gameObject);
