@@ -47,6 +47,12 @@ public class PlayerShooter : MonoBehaviour
             EnergyBar.fillAmount = Energy / MaxEnergy;
         }
 
+        //I can't shoot after the fight is over
+        if (GameManager.Me.State == "Win" || GameManager.Me.State == "Lose")
+        {
+            return;
+        }
+
         //I can't shoot while I'm stunned or dashing
         if (Player.Stunned > 0 || Player.IsDashing)
         {

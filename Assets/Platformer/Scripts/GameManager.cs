@@ -71,8 +71,8 @@ public class GameManager : MonoBehaviour
     {
         if (State != "Fighting") return;
         State = "Win";
-        //Wait 2 seconds so the player can see the explosion
-        Timer = 2;
+        //Wait 1 second so the player can see the explosion
+        Timer = 1;
     }
 
     //The player calls this when they die
@@ -80,7 +80,8 @@ public class GameManager : MonoBehaviour
     {
         if (State == "Win" || State == "Lose") return;
         State = "Lose";
-        Timer = 1;
+        //Wait half a second, then show the You Lose screen
+        Timer = 0.5f;
     }
 
     //Play the song for this boss phase

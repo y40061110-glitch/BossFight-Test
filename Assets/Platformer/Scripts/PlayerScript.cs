@@ -62,6 +62,17 @@ public class PlayerScript : MonoBehaviour
         Anim.SetBool("OnGround", OnGround);
         Anim.SetBool("Shooting", Keyboard.current.jKey.isPressed);
 
+        //If the fight is over, I can't move anymore
+        if (GameManager.Me.State == "Win" || GameManager.Me.State == "Lose")
+        {
+            //If I was in the middle of a dash, stop it
+            if (IsDashing) EndDash();
+            //Stop going left or right, but keep falling if I'm in the air
+            RB.linearVelocity = new Vector2(0, RB.linearVelocity.y);
+            Anim.SetBool("Shooting", false);
+            return;
+        }
+
         //If I was just hit, I'm see-through until I can be hurt again
         if (InvincibleTimer > 0)
         {
@@ -153,8 +164,8 @@ public class PlayerScript : MonoBehaviour
             }
         }
 
-        //If I fall into the void, I lose
-        if (transform.position.y < -20)
+        //If I fall off the bottom of the screen, I lose
+        if (transform.position.y < -8)
         {
             GameManager.Me.Lose();
         }
