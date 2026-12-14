@@ -9,10 +9,6 @@ public class FlagScript : MonoBehaviour
     //My animator
     public Animator Anim;
 
-    //My Audio Source & Sound Effects
-    public AudioSource AS;
-    public AudioClip VictorySFX;
-
     //Have I won? Used to avoid winning twice
     public bool Victory = false;
     
@@ -26,9 +22,7 @@ public class FlagScript : MonoBehaviour
             //The Spin animation automatically calls 'NextScene' at its end
             //Look at the animation itself to see how
             Anim.Play("Spin");
-            //Also play the victory sound effect
-            AS.PlayOneShot(VictorySFX);
-            //Mark that I won. This prevents the victory sound from playing multiple times
+            //Mark that I won
             Victory = true;
         }
     }

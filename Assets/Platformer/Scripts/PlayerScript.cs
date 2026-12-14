@@ -34,9 +34,7 @@ public class PlayerScript : MonoBehaviour
     public int HP = 3;
     public float InvincibleTimer = 0;
 
-    public AudioClip JumpSFX;
-    //The sound I make when I get hurt
-    public AudioClip HurtSFX;
+    public AudioClip DashSFX;
 
     void Start()
     {
@@ -51,16 +49,7 @@ public class PlayerScript : MonoBehaviour
         Anim.SetBool("OnGround", OnGround);
         Anim.SetBool("Shooting", Keyboard.current.jKey.isPressed);
 
-        //If the fight is over, I can't move anymore
-        if (GameManager.Me.State == "Win" || GameManager.Me.State == "Lose")
-        {
-            //If I was in the middle of a dash, stop it
-            if (IsDashing) EndDash();
-            //Stop going left or right, but keep falling if I'm in the air
-            RB.linearVelocity = new Vector2(0, RB.linearVelocity.y);
-            Anim.SetBool("Shooting", false);
-            return;
-        }
+     
 
         if (InvincibleTimer > 0)
         {
@@ -108,8 +97,6 @@ public class PlayerScript : MonoBehaviour
             vel.y = JumpPower;
        
             PS.Emit(5);
-           
-            AS.PlayOneShot(JumpSFX);
         }
 
        
@@ -151,10 +138,6 @@ public class PlayerScript : MonoBehaviour
         }
         HP -= damage;
         InvincibleTimer = 1.5f;
-        if (HurtSFX != null)
-        {
-            AS.PlayOneShot(HurtSFX);
-        }
        
         if (HP <= 0)
         {
@@ -182,6 +165,10 @@ public class PlayerScript : MonoBehaviour
         }
         
         PS.Emit(3);
+        if (DashSFX != null)
+        {
+            AS.PlayOneShot(DashSFX);
+        }
     }
 
    

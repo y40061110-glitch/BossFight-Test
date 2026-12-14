@@ -21,7 +21,7 @@ public class PlayerShooter : MonoBehaviour
     
         shootTimer -= Time.deltaTime;
 
-        //I can't shoot after the fight is over
+
         if (GameManager.Me.State == "Win" || GameManager.Me.State == "Lose")
         {
             return;
