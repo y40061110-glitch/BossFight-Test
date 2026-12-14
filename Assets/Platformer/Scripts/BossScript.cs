@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.UI;
 
 public class BossScript : MonoBehaviour
 {
@@ -21,8 +20,6 @@ public class BossScript : MonoBehaviour
 
 
     public Sprite BrokenSprite;
-
-    public Image HPBar;
 
 
     public float LeftWallX = -8;
@@ -90,11 +87,6 @@ public class BossScript : MonoBehaviour
 
         ShowColor();
 
-        if (HPBar != null)
-        {
-            HPBar.fillAmount = (float)HP / MaxHP;
-        }
-
     
         if (HP <= 0 || GameManager.Me.State != "Fighting")
         {
@@ -149,7 +141,7 @@ public class BossScript : MonoBehaviour
 
         if (Attack == 1)
         {
-            ShotsLeft = 10;
+            ShotsLeft = 7;
         }
         else if (Attack == 2)
         {
