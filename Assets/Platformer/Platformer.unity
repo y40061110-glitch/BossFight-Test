@@ -508,8 +508,8 @@ MonoBehaviour:
   ShockwaveOffsetY: -1.3
   GunOffset: {x: 1.1, y: 1}
   AimHeight: 0.55
-  MaxHP: 100
-  HP: 100
+  MaxHP: 300
+  HP: 300
   Phase: 1
   State: 0
   Attack: 1
