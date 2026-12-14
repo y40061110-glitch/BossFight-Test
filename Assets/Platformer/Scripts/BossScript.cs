@@ -7,7 +7,6 @@ public class BossScript : MonoBehaviour
     public SpriteRenderer SR;
     public Rigidbody2D RB;
     public ParticleSystem PS;
-    public AudioSource AS;
 
 
     public PlayerScript Player;
@@ -24,8 +23,6 @@ public class BossScript : MonoBehaviour
     public Sprite BrokenSprite;
 
     public Image HPBar;
-
-    public AudioClip HitSFX;
 
 
     public float LeftWallX = -8;
@@ -375,10 +372,6 @@ public class BossScript : MonoBehaviour
         }
         HP -= damage;
         FlashTimer = 0.1f;
-        if (HitSFX != null)
-        {
-            AS.PlayOneShot(HitSFX);
-        }
 
         if (HP <= 0) Die();
         else if (Phase == 1 && HP <= 200) ChangePhase(2);
@@ -407,9 +400,6 @@ public class BossScript : MonoBehaviour
             if (BrokenSprite != null) SR.sprite = BrokenSprite;
             SpeedMult = 1.5f;
         }
-
-  
-        GameManager.Me.SetPhaseMusic(Phase);
     }
 
     

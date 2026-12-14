@@ -21,6 +21,12 @@ public class PlayerShooter : MonoBehaviour
     
         shootTimer -= Time.deltaTime;
 
+
+        if (GameManager.Me.State == "Win" || GameManager.Me.State == "Lose")
+        {
+            return;
+        }
+
         if (Player.IsDashing)
         {
             return;

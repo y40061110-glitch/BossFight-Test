@@ -186,8 +186,7 @@ MonoBehaviour:
   dashCooldownTimer: 0
   HP: 3
   InvincibleTimer: 0
-  JumpSFX: {fileID: 8300000, guid: e74cf22ec424958478f89a242e1c7cf4, type: 3}
-  HurtSFX: {fileID: 0}
+  DashSFX: {fileID: 8300000, guid: 88e001bec62e1c3fdcf62ab616f5c4fe, type: 3}
 --- !u!198 &4826017894241210494
 ParticleSystem:
   m_ObjectHideFlags: 0
@@ -5198,4 +5197,4 @@ MonoBehaviour:
   GunHeight: 0.85
   shootTimer: 0
   AS: {fileID: 3668917092155774409}
-  ShootSFX: {fileID: 0}
+  ShootSFX: {fileID: 8300000, guid: f32fc4bb71de14be1d2ad9914d7dd5fd, type: 3}
